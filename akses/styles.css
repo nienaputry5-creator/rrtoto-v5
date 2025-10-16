@@ -1,0 +1,2166 @@
+/* ==========================
+   RESET & GLOBAL
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background: #000; /* canvas akan berada di belakang */
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* ==========================
+   LINK
+========================== */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #0ff;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* ==========================
+   LOGO HEADER
+========================== */
+.site-header .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.site-header .logo img {
+  width: clamp(90px, 20vw, 100px);
+  height: auto;
+  filter: drop-shadow(0 0 15px #0ff);
+  animation: float 3s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ===== Efek Neon Elektrik Keren ===== */
+.site-header .logo {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.site-header .logo span.electric-flash {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, #0ff, #00f, #0ff);
+  opacity: 0.6;
+  transform: skewX(-25deg);
+  filter: drop-shadow(0 0 10px #0ff) drop-shadow(0 0 20px #00f);
+  animation: electric-slide 2s linear infinite, electric-glow 1.5s ease-in-out infinite;
+}
+
+/* Hover boost */
+.site-header .logo:hover span.electric-flash {
+  animation-duration: 1s; /* lebih cepat saat hover */
+}
+
+/* Slide animasi */
+@keyframes electric-slide {
+  0% {
+    left: -50%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: -50%;
+  }
+}
+
+/* Glow berkedip */
+@keyframes electric-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 8px #0ff) drop-shadow(0 0 16px #00f);
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 16px #0ff) drop-shadow(0 0 32px #00f);
+  }
+}
+
+/* ==========================
+   FLOAT ANIMATION
+========================== */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ==========================
+   RESPONSIVE LOGO
+========================== */
+@media screen and (max-width: 768px) {
+  .site-header .logo img {
+    width: clamp(120px, 30vw, 180px);
+  }
+}
+
+/* ==========================
+   CANVAS BACKGROUND
+========================== */
+#bg-canvas,
+#fog-canvas,
+#lightning-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* HEADER BASE */
+.site-header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(90deg, #001f3f, #003366);
+  z-index: 999;
+  padding: 10px 0;
+  box-shadow: 0 0 15px #0ff inset;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* LOGO */
+.site-header {
+  width: 100%;
+  position: relative;
+  background: #001f3f;
+  padding: 10px 20px;
+}
+
+.site-nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Logo di tengah */
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.logo img {
+  height: 50vh;
+  object-fit: contain;
+}
+
+/* Navigation style */
+.site-nav {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.site-nav a {
+  color: #0ff;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 5px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: #fff;
+  text-shadow: 0 0 8px #0ff, 0 0 15px rgb(0, 110, 255);
+}
+
+/* Pisahkan kiri-kanan */
+.left-menu {
+  margin-right: auto;
+}
+.right-menu {
+  margin-left: auto;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .site-nav-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  .left-menu,
+  .right-menu {
+    flex-direction: column;
+    gap: 15px;
+    margin: 10px 0;
+  }
+  .logo {
+    position: relative;
+    left: 0;
+    transform: none;
+  }
+}
+
+/* Header */
+.site-header {
+  width: 100%;
+  background: #001f3f;
+  padding: 10px 20px;
+  position: relative;
+  overflow: visible;
+}
+
+.site-nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Logo tengah */
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+.logo img {
+  height: 50px;
+}
+
+/* Menu kiri */
+.site-nav {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+.site-nav a {
+  color: #0ff;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 5px;
+  position: relative;
+  transition: 0.3s;
+  text-shadow: 0 0 4px #0ff;
+}
+.site-nav a:hover,
+.site-nav a.active {
+  color: #fff;
+  text-shadow: 0 0 12px #0ff, 0 0 25px #00f;
+}
+
+/* Tombol auth neon */
+.auth-buttons {
+  display: flex;
+  gap: 12px;
+}
+.neon-btn {
+  padding: 6px 18px;
+  border: 1px solid #0ff;
+  border-radius: 5px;
+  color: #0ff;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+  text-shadow: 0 0 6px #0ff;
+}
+.neon-btn:hover {
+  background: #0ff;
+  color: #000;
+  box-shadow: 0 0 15px #0ff, 0 0 30px #0ff, 0 0 60px #00f;
+}
+
+/* Percikan listrik */
+.neon-btn::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #0ff;
+  border-radius: 50%;
+  top: -5px;
+  left: -5px;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #0ff) drop-shadow(0 0 12px #0ff);
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+/* Pisahkan kiri-kanan */
+.left-menu {
+  margin-right: auto;
+}
+.right-buttons {
+  margin-left: auto;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .site-nav-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  .left-menu,
+  .right-buttons {
+    flex-direction: column;
+    margin: 5px 0;
+    gap: 10px;
+  }
+  .logo {
+    position: relative;
+    left: 0;
+    transform: none;
+    margin: 10px 0;
+  }
+}
+
+/* ===== Hamburger Neon Hidup ===== */
+.nav-toggle {
+  position: fixed; /* fixed agar selalu terlihat */
+  top: 20px;
+  left: 20px; /* geser ke kanan */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 38px;
+  height: 34px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  overflow: visible;
+}
+
+/* Lines */
+.nav-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #0ff;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  transform-origin: left center;
+  box-shadow: 0 0 6px #0ff, 0 0 12px #00f;
+}
+
+/* Hover glow */
+.nav-toggle:hover span {
+  box-shadow: 0 0 12px #0ff, 0 0 24px #00f;
+}
+
+/* Hamburger -> X */
+.nav-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Sparks / listrik mini */
+.nav-toggle .spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #0ff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px #0ff) drop-shadow(0 0 16px #00f);
+  animation: spark-flicker 1s infinite;
+}
+.nav-toggle .spark1 {
+  top: -5px;
+  left: -5px;
+  animation-delay: 0s;
+}
+.nav-toggle .spark2 {
+  bottom: -5px;
+  right: -5px;
+  animation-delay: 0.3s;
+}
+
+@keyframes spark-flicker {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.2) rotate(20deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.8) rotate(-10deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1) rotate(10deg);
+  }
+}
+
+/* ===== Site Nav Compact ===== */
+.site-nav {
+  position: fixed;
+  top: 60px;
+  left: -240px; /* sembunyikan di luar layar kanan */
+  width: 220px; /* compact */
+  max-height: 90vh;
+  background: linear-gradient(180deg, #001f3f, #003366);
+  flex-direction: column;
+  padding-top: 20px;
+  padding-left: 15px;
+  transition: right 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 20px #00ffff80 inset;
+  display: flex;
+  gap: 18px;
+  overflow-y: auto;
+  z-index: 9998;
+}
+
+.site-nav.active {
+  left: 0;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+.site-nav ul li a {
+  color: #0ff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+  text-shadow: 0 0 6px #0ff, 0 0 12px #00f;
+  transition: 0.3s;
+}
+
+.site-nav ul li a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #ff00ff, 0 0 24px #ff00ff;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+/* ==========================
+   HERO SECTION (Cyber Neon 2025)
+========================== */
+.news-hero {
+  position: relative;
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, #00122a00 0%, #00081400 100%);
+  overflow: hidden;
+  color: #e0f7ff00;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === Glowing background particles === */
+.news-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at random(100%) random(100%), rgba(0, 255, 255, 0) 0, transparent 5%);
+  animation: pulseBg 6s infinite alternate ease-in-out;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* === Overlay gradient === */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 40, 0), rgba(0, 0, 0, 0));
+  z-index: 2;
+}
+
+/* === Content === */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  padding: 40px 20px;
+  animation: fadeInUp 1.6s ease-out both;
+}
+
+.news-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #0ff;
+  text-shadow: 0 0 15px #00ffff, 0 0 35px rgba(0, 255, 255, 0.5);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.news-hero .glow {
+  color: #7afcff;
+  animation: neonPulse 2.5s infinite alternate ease-in-out;
+}
+
+.news-hero p {
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: #bffaff;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.news-hero .highlight {
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 0 10px #7afcff, 0 0 25px #00ffff;
+}
+
+/* === Button === */
+.hero-btn {
+  display: inline-block;
+  padding: 14px 65px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #001;
+  background: linear-gradient(90deg, #00ffff, #0077ff);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+  transition: all 0.4s ease;
+}
+
+.hero-btn:hover {
+  background: linear-gradient(90deg, #0077ff, #00ffff);
+  box-shadow: 0 0 40px #00ffff, 0 0 70px rgba(0, 255, 255, 0.4);
+  transform: scale(1.08);
+}
+
+/* === Animations === */
+@keyframes neonPulse {
+  0% {
+    text-shadow: 0 0 10px #00ffff, 0 0 25px #00ffff;
+  }
+  100% {
+    text-shadow: 0 0 25px #00ffff, 0 0 50px #0077ff;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseBg {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .news-hero {
+    min-height: 70vh;
+    padding: 40px 15px;
+  }
+  .hero-btn {
+    font-size: 1rem;
+    padding: 12px 28px;
+  }
+}
+
+/* ==========================
+   ⚡ PROMO MARQUEE & GRID (Cyber Neon 2025)
+========================== */
+.promo-marquee {
+  background: linear-gradient(90deg, #001a33, #003366, #001a33);
+  color: #0ff;
+  width: 90%;
+  padding: 14px 0;
+  margin: 0 auto 35px;
+  border-top: 2px solid rgba(0, 255, 255, 0.7);
+  border-bottom: 2px solid rgba(0, 255, 255, 0.7);
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3) inset;
+  border-radius: 10px;
+  text-shadow: 0 0 10px #0ff, 0 0 20px rgba(0, 255, 255, 0.6);
+  animation: marqueeGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes marqueeGlow {
+  from {
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3) inset;
+  }
+  to {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6) inset;
+  }
+}
+
+/* === GRID WRAPPER === */
+.promo-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin: 50px auto;
+  max-width: 1300px;
+  padding: 0 20px;
+}
+
+/* ==========================
+   VIDEO PROMO
+========================== */
+.video-promo video {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #0ff;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===== LIVE WINS — v5.20 STATIC MODE ===== */
+.live-wins-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.live-wins-left {
+  flex: 1 1 500px;
+  background: rgba(0, 20, 40, 0.9);
+  border: 1px solid #0ff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+
+.live-wins-left h2 {
+  color: #00eaff;
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px #00eaff;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+  padding-bottom: 10px;
+}
+
+.live-wins-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.live-win-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, rgba(0, 60, 120, 0.6), rgba(0, 150, 255, 0.1));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+  opacity: 0;
+  transform: scale(0.95);
+  animation: fadeInSmooth 1.8s ease forwards;
+}
+
+.live-win-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0ff;
+  box-shadow: 0 0 12px #0ff;
+}
+
+.live-win-text {
+  flex: 1;
+  color: #e0faff;
+  font-size: 0.95rem;
+}
+
+.live-win-text span {
+  color: #0ff;
+  font-weight: bold;
+  text-shadow: 0 0 10px #0ff;
+}
+
+.live-win-amount {
+  font-weight: bold;
+  color: #00ffd5;
+  font-size: 1rem;
+  animation: glowPulseSlow 2.5s ease-in-out infinite alternate;
+}
+
+/* Right side promo GIF */
+.live-wins-right {
+  display: flex;
+  justify-content: center; /* tengah horizontal */
+  align-items: center; /* tengah vertikal */
+  width: 50%;
+  margin: 30px auto;
+}
+
+.promo-gif {
+  max-width: 100%;
+  border-radius: 42px;
+  border: 2px solid #0ff;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+/* Animations */
+@keyframes fadeInSmooth {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glowPulseSlow {
+  0% {
+    text-shadow: 0 0 5px #0ff;
+  }
+  100% {
+    text-shadow: 0 0 20px #00ffe5;
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .live-wins-section {
+    flex-direction: column;
+    align-items: center;
+  }
+  .live-wins-list {
+    height: auto;
+  }
+}
+
+/* ==============================
+   PROVIDER FILTER (NEON STYLE)
+============================== */
+/* ==========================
+   NEON H2 TITLES
+========================== */
+h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0ff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff;
+  animation: neon-glow 2s ease-in-out infinite alternate;
+}
+
+/* Neon glow animation */
+@keyframes neon-glow {
+  0% {
+    text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff;
+  }
+  50% {
+    text-shadow: 0 0 8px #0ff, 0 0 16px #0ff, 0 0 32px #0ff, 0 0 64px #0ff, 0 0 128px #0ff;
+  }
+  100% {
+    text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff;
+  }
+}
+
+.provider-filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.provider-btn {
+  background: rgba(0, 0, 50, 0.8);
+  border: 1px solid #00eaff;
+  color: #00eaff;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+  box-shadow: 0 0 5px #00eaff inset;
+}
+
+.provider-btn:hover,
+.provider-btn.active {
+  background: #00eaff;
+  color: #000;
+  box-shadow: 0 0 15px #00eaff, 0 0 25px #00ffff;
+  transform: scale(1.05);
+}
+
+/* ==============================
+   GAME GRID
+============================== */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+/* ==============================
+   GAME CARD
+============================== */
+.game-card {
+  position: relative;
+  background: linear-gradient(180deg, #001a33, #000a1a);
+  border-radius: 12px;
+  padding: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.4s ease;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.15);
+  transform-style: preserve-3d;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px rgba(0, 238, 255, 0.3);
+}
+
+.game-card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.4s ease, filter 0.4s;
+}
+.game-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* ==============================
+   GAME LABEL (NEW / HOT / ETC)
+============================== */
+.game-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+.game-label.new {
+  background: linear-gradient(90deg, #00ffcc, #00ffff);
+  color: #000;
+}
+.game-label.hot {
+  background: linear-gradient(90deg, #ff3300, #ff6600);
+}
+.game-label.jackpot {
+  background: linear-gradient(90deg, #ffdd00, #ffaa00);
+  color: #000;
+}
+.game-label.popular {
+  background: linear-gradient(90deg, #00aaff, #0077ff);
+}
+
+/* ==============================
+   GAME TITLE & BUTTONS
+============================== */
+.game-card h3 {
+  font-size: 1rem;
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ==============================
+   BUTTON STYLE (MAIN / DEMO)
+============================== */
+.play-btn,
+.demo-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.play-btn {
+  background: linear-gradient(90deg, #00ffcc, #00ffff);
+  color: #000;
+  box-shadow: 0 0 10px #00ffff;
+}
+.play-btn:hover {
+  background: linear-gradient(90deg, #00ffff, #00ffcc);
+  box-shadow: 0 0 25px #00ffff, 0 0 35px rgba(0, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.demo-btn {
+  background: transparent;
+  border: 1px solid #00ffff;
+  color: #00ffff;
+}
+.demo-btn:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* ==============================
+   POPUP DETAIL GAME
+============================== */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 25, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 100;
+  color: #fff;
+  text-align: center;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.popup img {
+  width: 60%;
+  max-width: 300px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+}
+
+.popup h3 {
+  font-size: 1.4rem;
+  margin: 10px 0;
+  color: #00eaff;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+.popup p {
+  max-width: 480px;
+  line-height: 1.5;
+  color: #ddd;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.popup .popup-btns {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.popup .close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+  transition: 0.3s;
+}
+.popup .close:hover {
+  color: #ff0040;
+  text-shadow: 0 0 15px #ff0040;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 768px) {
+  .neon-title {
+    font-size: 1.9rem;
+  }
+
+  .provider-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .popup img {
+    width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-card h3 {
+    font-size: 0.9rem;
+  }
+  .btn-group {
+    flex-direction: column;
+  }
+  .play-btn,
+  .demo-btn {
+    width: 100%;
+  }
+}
+
+/* ============================
+   PROMO FUTURISTIK RRTOTO 2025
+============================ */
+.promo-section {
+  background: radial-gradient(circle at center, #00153300 0%, #00081400 100%);
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-section::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0) 0%, transparent 80%);
+  transform: translateX(-50%);
+  animation: pulseGlow 6s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+.promo-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0ff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px #0ff, 0 0 30px #00ffff99;
+}
+
+.promo-subtitle {
+  font-size: 1.1rem;
+  color: #a0e9ff;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+.promo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.promo-card {
+  background: linear-gradient(135deg, rgba(0, 30, 60, 0.9), rgba(0, 60, 100, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+  padding: 35px 25px;
+  flex: 1 1 280px;
+  max-width: 300px;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(6px);
+}
+
+.promo-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 30px #00e6ff, 0 0 60px rgba(0, 255, 255, 0.3);
+  border-color: #0ff;
+}
+
+.promo-icon {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #0ff;
+}
+
+.promo-card h3 {
+  font-size: 1.4rem;
+  color: #0ff;
+  margin-bottom: 12px;
+}
+
+.promo-card p {
+  font-size: 0.95rem;
+  color: #bdeaff;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.promo-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #000;
+  background: linear-gradient(90deg, #0ff, #00e6ff);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #0ff;
+}
+
+.promo-btn:hover {
+  background: linear-gradient(90deg, #00bfff, #0ff);
+  box-shadow: 0 0 20px #00e6ff;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .promo-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ==========================
+   TESTIMONI CYBER NEON 2025
+========================== */
+.testimoni-section {
+  position: relative;
+  background: radial-gradient(circle at center, #00102400 0%, #00081400 100%);
+  padding: 80px 20px;
+  text-align: center;
+  color: #cfffff;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #0ff;
+  text-shadow: 0 0 15px #00ffff, 0 0 30px rgba(0, 255, 255, 0.4);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: #8be8ff;
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+}
+.section-subtitle span {
+  color: #fff;
+  text-shadow: 0 0 8px #0ff;
+  font-weight: 600;
+}
+
+/* === GRID === */
+.testimoni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* === CARD === */
+.testimoni-card {
+  background: linear-gradient(135deg, rgba(0, 40, 70, 0.8), rgba(0, 90, 140, 0.8));
+  border: 1px solid rgba(0, 255, 255, 0.4);
+  border-radius: 14px;
+  padding: 30px 25px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(6px);
+  animation: fadeUp 1.3s ease both;
+}
+
+.testimoni-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 0 25px #00ffff, 0 0 55px rgba(0, 255, 255, 0.3);
+  border-color: #0ff;
+}
+
+/* === AVATAR === */
+.avatar {
+  flex-shrink: 0;
+  position: relative;
+}
+.avatar img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #0ff;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+  transition: all 0.3s ease;
+  background: #001f3f;
+  object-fit: cover;
+}
+.testimoni-card:hover .avatar img {
+  transform: rotate(5deg) scale(1.1);
+  box-shadow: 0 0 35px #0ff;
+}
+
+/* === TEXT === */
+.testimoni-content p {
+  color: #e0ffff;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.2);
+}
+.testimoni-content h4 {
+  font-size: 1.05rem;
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+}
+.testimoni-content span {
+  color: #8be8ff;
+  font-weight: 400;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .testimoni-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ===== NEWS SECTION ===== */
+.news-section {
+  margin: 60px auto;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: #0ff;
+  text-shadow: 0 0 10px #0ff, 0 0 20px rgba(0, 255, 255, 0.3);
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: #a0f0ff;
+  margin-bottom: 40px;
+}
+
+.news-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.news-item {
+  background: rgba(0, 20, 40, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.news-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px #0ff, 0 0 50px rgba(0, 255, 255, 0.2);
+}
+
+.news-item .thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.news-item .info {
+  padding: 15px 20px;
+  text-align: left;
+}
+
+.news-item .news-title {
+  font-size: 1.2rem;
+  color: #0ff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px #0ff, 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+.news-item .news-excerpt {
+  font-size: 0.9rem;
+  color: #a0f0ff;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.news-item .news-date {
+  font-size: 0.75rem;
+  color: #33ffff;
+}
+
+/* ===== POPUP ===== */
+.news-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.news-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.news-popup img {
+  max-width: 90%;
+  max-height: 300px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 30px #0ff, 0 0 60px rgba(0, 255, 255, 0.2);
+}
+
+.news-popup h3 {
+  color: #0ff;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 12px #0ff, 0 0 20px rgba(0, 255, 255, 0.4);
+  text-align: center;
+}
+
+.news-popup p {
+  color: #a0f0ff;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.news-popup .hero-btn {
+  background: linear-gradient(90deg, #00f, #0ff);
+  color: #000;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px #0ff, 0 0 40px rgba(0, 255, 255, 0.2);
+}
+
+.news-popup .hero-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #0ff, 0 0 60px rgba(0, 255, 255, 0.3);
+}
+
+.news-popup .close-popup {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2.5rem;
+  color: #0ff;
+  cursor: pointer;
+  text-shadow: 0 0 10px #0ff, 0 0 20px rgba(0, 255, 255, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.news-popup .close-popup:hover {
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .news-item .info {
+    padding: 12px 15px;
+  }
+  .news-popup img {
+    max-height: 250px;
+  }
+  .news-popup h3 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .news-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .news-popup img {
+    max-height: 200px;
+  }
+  .news-popup h3 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-section {
+    margin: 40px 10px;
+  }
+  .section-title {
+    font-size: 1.8rem;
+  }
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  .news-popup img {
+    max-height: 180px;
+  }
+  .news-popup h3 {
+    font-size: 1.4rem;
+  }
+  .news-popup p {
+    font-size: 0.9rem;
+  }
+  .news-popup .hero-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================
+   FOOTER
+========================== */
+.site-footer {
+  padding: 30px 0;
+  text-align: center;
+  background: rgba(0, 31, 63, 0.9);
+  color: #0ff;
+  position: relative;
+  border-top: 1px solid #0ff;
+}
+
+.site-footer img {
+  display: block;
+  margin: 10px auto 0;
+}
+
+/* ==========================
+   MEDIA QUERIES
+========================== */
+@media (max-width: 768px) {
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    padding: 10px 0;
+    text-align: center;
+  }
+
+  .site-nav.active {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .news-item {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .news-item .info {
+    text-align: center;
+  }
+}
+
+/* ==========================
+   SINGLE HERO BANNER (CENTER)
+========================== */
+.hero-banner-single {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px auto 40px;
+  width: 100%;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.banner-single-img {
+  width: 90%;
+  max-width: 1000px;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover efek neon dan sedikit zoom */
+.banner-single-img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 0 40px rgba(0, 255, 180, 0.6);
+  border-color: rgba(0, 255, 200, 0.8);
+}
+
+/* Efek cahaya bergerak di banner */
+.banner-single-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.15) 100%);
+  transform: skewX(-25deg);
+  animation: shine 6s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  50% {
+    left: 125%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+  .banner-single-img {
+    width: 95%;
+    border-radius: 10px;
+  }
+}
+
+/* .floating-rtp*/
+.floating-rtp {
+  position: fixed;
+  top: 75%; /* posisi vertikal 75% dari atas */
+  left: 0; /* di sisi kiri */
+  transform: translateY(-50%); /* agar tepat di tengah vertikal 75% */
+  z-index: 9999; /* selalu di atas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-rtp img {
+  width: 150px; /* bisa diubah sesuai kebutuhan */
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 217, 0, 0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-rtp:hover img {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 217, 0, 0);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .floating-rtp img {
+    width: 60px;
+  }
+}
+
+/* Floating Chat Bubble */
+.chat-bubble {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.chat-bubble:hover img {
+  transform: scale(1.1);
+  box-shadow: 0 0 35px #00ffff, 0 0 50px #ff00ff;
+}
+.chat-bubble-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* Live Chat Widget */
+.live-chat-widget {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  width: 340px;
+  height: 430px;
+  background: rgba(10, 10, 20, 0.85);
+  border-radius: 15px;
+  box-shadow: 0 0 25px #00ffff, inset 0 0 15px rgba(0, 255, 255, 0.4);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  z-index: 999;
+}
+.live-chat-widget.active {
+  display: flex;
+}
+
+/* Header */
+.chat-header {
+  position: relative;
+  background: linear-gradient(90deg, #ff00ff, #00ffff);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 40px;
+  font-size: 1.1rem;
+  text-shadow: 0 0 10px #fff;
+}
+.chat-logo {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  width: 65px;
+  height: 35px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 0 10px #ff00ff;
+  cursor: pointer;
+}
+.toggle-chat {
+  position: absolute;
+  right: 12px;
+  top: 6px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  text-shadow: 0 0 8px #00ffff;
+  transition: 0.3s;
+}
+.toggle-chat:hover {
+  color: #ff00ff;
+  transform: scale(1.2);
+}
+
+/* Chat Body */
+.chat-body {
+  flex: 1;
+  padding: 15px;
+  color: #0ff;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.7), rgba(10, 10, 30, 0.9));
+  overflow-y: auto;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-shadow: 0 0 6px #00ffff;
+}
+.live-chat-list li {
+  list-style: none;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInChat 0.5s forwards;
+}
+.live-chat-list li b {
+  color: #ff00ff;
+}
+.live-chat-list li a {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  background: #ff00ff;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInChat {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input Area */
+.chat-input {
+  display: flex;
+  padding: 10px;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.chat-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: inset 0 0 10px #00ffff;
+}
+.chat-input button {
+  background: linear-gradient(135deg, #00ffff, #ff00ff);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #00ffff;
+}
+.chat-input button:hover {
+  background: linear-gradient(135deg, #ff00ff, #00ffff);
+  box-shadow: 0 0 20px #ff00ff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .live-chat-widget {
+    width: 80vw;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 90px;
+  }
+  .chat-bubble {
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .live-chat-widget {
+    width: 92vw;
+    height: 70vh;
+  }
+  .chat-bubble {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 15px;
+  }
+}
+
+/* provider game */
+.provider {
+  text-align: center;
+  padding: 30px 0;
+  background: #11111100;
+}
+
+.provider .footer-title {
+  color: #0ff;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.provider-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.provider-logos img {
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 0 5px #003366);
+  transition: transform 0.3s;
+}
+
+.provider-logos img:hover {
+  transform: scale(1.1);
+}
+
+/* ==== BAGIAN LOGO PROVIDER ==== */
+.brand-logos {
+  background: linear-gradient(180deg, #0a0a0a00 0%, #001f3f00 100%);
+  text-align: center;
+  padding: 50px 20px;
+  border-top: 2px solid #00336600;
+}
+
+.brand-title {
+  color: #0ff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+  text-transform: bold;
+}
+
+/* daftar logo */
+.logo-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.logo-list li {
+  background: #001a3300;
+  border: 1px solid rgba(0, 255, 255, 0);
+  border-radius: 10px;
+  padding: 10px 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-list li:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00ffffaa;
+}
+
+.logo-list img {
+  width: 100px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 4px #000);
+  transition: opacity 0.3s ease;
+}
+
+.logo-list li:hover img {
+  opacity: 0.9;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 1024px) {
+  .logo-list img {
+    width: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-title {
+    font-size: 20px;
+  }
+  .logo-list {
+    gap: 18px;
+  }
+  .logo-list img {
+    width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 18px;
+  }
+  .logo-list {
+    gap: 15px;
+  }
+  .logo-list li {
+    padding: 8px 10px;
+  }
+  .logo-list img {
+    width: 60px;
+  }
+}
+
+/* 🌈 === Artikel RRTOTO Responsive Style === */
+.rrtoto-article {
+  background: linear-gradient(180deg, #0d0d1200 0%, #1a1a2500 100%);
+  color: #f0f0f0;
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.article-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+}
+
+.title {
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.intro {
+  line-height: 1.8;
+  font-size: 1.05rem;
+  color: #e0e0e0;
+}
+
+.highlight {
+  color: #00ffff;
+  font-weight: bold;
+}
+
+.accent {
+  color: #00e5ff;
+  font-weight: 600;
+}
+
+.gold {
+  color: #00ffff;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #00ffff;
+  margin-top: 30px;
+  font-size: 1.3rem;
+  border-left: 4px solid #00ffff;
+  padding-left: 10px;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.feature-list li {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: background 0.3s ease;
+}
+
+.feature-list li:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.cta-box {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(0, 225, 255, 0.1);
+}
+
+.btn-join {
+  display: inline-block;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #00ffff, #0077ff);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(0, 225, 255, 0.6);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-join:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgb(34, 255, 255);
+}
+
+/* 📱 Responsif di semua layar */
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.6rem;
+  }
+  .article-container {
+    padding: 20px;
+  }
+  .btn-join {
+    width: 100%;
+  }
+}

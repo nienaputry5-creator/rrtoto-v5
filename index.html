@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RRTOTO v5.10 — Ultimate Cyber Slot</title>
+    <link rel="stylesheet" href="akses/styles.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/logoweb (1).png" />
+  </head>
+  <body>
+    <!-- CANVAS BACKGROUND -->
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="fog-canvas"></canvas>
+    <canvas id="lightning-canvas"></canvas>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          <img src="/img/logoweb (1).png" alt="RRTOTO Logo" class="logo-img" />
+          <span class="electric-flash"></span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="site-nav" id="siteNav">
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#provider">Games</a></li>
+            <li><a href="#promo">Promo</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Auth buttons -->
+        <div class="auth-buttons">
+          <div class="auth-buttons right-buttons">
+      <a href="https://bioreference-appointments.com/?content=register" target="_blank" class="neon-btn">Masuk</a>
+      <a href="https://bioreference-appointments.com/?content=register" target="_blank" class="neon-btn">Daftar</a>
+    </div>
+
+        <!-- Hamburger -->
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+          <span></span>
+          <span></span>
+          <span></span>
+          <!-- Neon electricity sparks -->
+          <span class="spark spark1"></span>
+          <span class="spark spark2"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================
+     HERO SECTION (Cyber Neon 2025)
+     ========================== -->
+    <section class="news-hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1><span class="glow">RRTOTO v5.10</span> | Dunia Slot Cyber Neon</h1>
+        <p>Rasakan dunia slot futuristik dengan <strong>bonus tinggi</strong>, <span class="highlight">grafis neon ultra-real</span>, dan pengalaman digital tanpa batas.</p>
+        <a href="#provider" class="hero-btn">🎮 Main Sekarang</a>
+      </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-marquee">
+      <marquee behavior="scroll" direction="left"> 🎉 Bonus Deposit 100% | 🔥 Cashback Mingguan | 🏆 Turnamen Slot Seru | 💎 Menangkan Jackpot Besar Sekarang! </marquee>
+    </section>
+
+    <div class="hero-banner-single">
+      <img src="/img/upload-Slides-20230219162809.jpg" alt="Banner Bonus 100%" class="banner-single-img" />
+    </div>
+
+    <!-- VIDEO PROMO -->
+    <section class="video-promo container">
+      <h2>🎥 Video Promosi</h2>
+      <video controls autoplay muted loop>
+        <source src="/img/KUMPULAN MAXWIN OLYMPUS TERBESAR HARI INI ✨ BANG COBRA REACTION ✨ POLA GACOR OLYMPUS HARI INI.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <!-- LIVE WINS -->
+    <section class="live-wins-section">
+      <div class="live-wins-left">
+        <h2>🏆 Live Wins</h2>
+        <ul class="live-wins-list" id="liveWinsList"></ul>
+      </div>
+
+      <div class="live-wins-right">
+        <img src="/img/progresive-jackpot.gif" alt="Promo GIF" class="promo-gif" />
+      </div>
+    </section>
+
+    <div class="hero-banner-single">
+      <img src="/img/slider-fgs.jpg" alt="Banner Bonus 100%" class="banner-single-img" />
+    </div>
+
+    <!-- ========== GAME PROVIDER SLIDE ========== -->
+    <section class="game-categories container">
+      <h2>🎰 Provider Game Slot</h2>
+      <div class="provider-filter" id="provider">
+        <button class="provider-btn active" data-provider="all">Semua</button>
+        <button class="provider-btn" data-provider="pragmatic">Pragmatic Play</button>
+        <button class="provider-btn" data-provider="pgsoft">PG Soft</button>
+        <button class="provider-btn" data-provider="habanero">Habanero</button>
+        <button class="provider-btn" data-provider="spadegaming">Spadegaming</button>
+        <button class="provider-btn" data-provider="microgaming">Microgaming</button>
+      </div>
+
+      <!-- GAME GRID -->
+      <div class="games-grid" id="gamesGrid">
+        <!-- 12 GAME SAMPLE -->
+        <div class="game-card" data-provider="pragmatic">
+          <div class="game-label hot">HOT</div>
+          <img src="/img/Gates of Olympus Super Scatter.jpg" alt="Gates of Olympus Super Scatters" />
+          <h3>Gates of Olympus Super Scatter</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="pragmatic">
+          <div class="game-label jackpot">JACKPOT</div>
+          <img src="/img/Starlight Princess 1000.jpg" alt="Starlight Princess" />
+          <h3>Starlight Princess 1000</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="pgsoft">
+          <div class="game-label new">NEW</div>
+          <img src="/img/Mahjong Ways.jpg" alt="Mahjong Ways 2" />
+          <h3>/Mahjong Ways</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="pgsoft">
+          <div class="game-label popular">POPULAR</div>
+          <img src="/img/Mahjong Ways 2.jpg" alt="Mahjong Ways 2" />
+          <h3>Mahjong Ways 2</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="habanero">
+          <div class="game-label hot">HOT</div>
+          <img src="/img/Aztec Bonanza.jpg" alt="Aztec Bonanza" />
+          <h3>Aztec Bonanza</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="habanero">
+          <div class="game-label new">NEW</div>
+          <img src="/img/Wild West Gold.jpg" alt="Wild West Gold" />
+          <h3>Wild West Gold</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="spadegaming">
+          <div class="game-label jackpot">JACKPOT</div>
+          <img src="/img/Aztec Gems.jpg" alt="Aztec Gems" />
+          <h3>Aztec Gems</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="spadegaming">
+          <div class="game-label popular">POPULAR</div>
+          <img src="/img/Mahjong Wins 3 - Black Scatter.jpg" alt="Mahjong Wins 3 - Black Scatter" />
+          <h3>Mahjong Wins 3 - Black Scatter</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="microgaming">
+          <div class="game-label hot">HOT</div>
+          <img src="/img/Crystal 777 DELUXE.jpg" alt="Crystal 777 DELUXE" />
+          <h3>Crystal 777 DELUXE</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="microgaming">
+          <div class="game-label new">NEW</div>
+          <img src="/img/Gates of Gatot Kaca.jpg" alt="Gates of Gatot Kaca" />
+          <h3>Gates of Gatot Kaca</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="pgsoft">
+          <div class="game-label jackpot">JACKPOT</div>
+          <img src="/img/Lucky Neko.jpg" alt="Lucky Neko" />
+          <h3>Lucky Neko</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+
+        <div class="game-card" data-provider="pragmatic">
+          <div class="game-label popular">POPULAR</div>
+          <img src="/img/Sweet Bonanza Super Scatter.jpg" alt="Sweet Bonanza" />
+          <h3>Sweet Bonanza Super Scatter</h3>
+          <div class="btn-group">
+            <button class="play-btn">Main Sekarang</button>
+            <button class="demo-btn">Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPUP GAME DETAIL -->
+    <div id="gamePopup" class="popup">
+      <span class="close">&times;</span>
+      <img src="" id="popupImg" alt="Game Image" />
+      <h3 id="popupTitle"></h3>
+      <p id="popupDesc">Deskripsi game akan tampil di sini.</p>
+      <div class="popup-btns">
+        <button class="play-btn">Main Sekarang</button>
+        <button class="demo-btn">Demo</button>
+      </div>
+    </div>
+
+    <div class="hero-banner-single">
+      <img src="/img/upload-Slides-20230219162906.jpg" alt="Banner Bonus 100%" class="banner-single-img" />
+    </div>
+
+    <!-- PROMO GRID FUTURISTIK -->
+    <section class="promo-section" id="promo">
+      <div class="container">
+        <h2 class="promo-title">🔥 Promo Eksklusif Cyber 2025</h2>
+        <p class="promo-subtitle">Nikmati berbagai promo futuristik yang dirancang khusus untuk pemain setia RRTOTO. Bonus besar, cashback cepat, dan event berhadiah setiap minggu!</p>
+
+        <div class="promo-grid">
+          <div class="promo-card">
+            <div class="promo-icon">💎</div>
+            <h3>Bonus Deposit 100%</h3>
+            <p>Deposit pertama dapatkan bonus 100% hingga Rp500.000 dan aktifkan mode Mega Neon Boost.</p>
+            <a href="#" class="promo-btn">Klaim Sekarang</a>
+          </div>
+
+          <div class="promo-card">
+            <div class="promo-icon">🔥</div>
+            <h3>Cashback Mingguan</h3>
+            <p>Setiap minggu nikmati cashback hingga 10% langsung ke saldo — tanpa syarat rumit!</p>
+            <a href="#" class="promo-btn">Ambil Cashback</a>
+          </div>
+
+          <div class="promo-card">
+            <div class="promo-icon">🏆</div>
+            <h3>Turnamen Slot</h3>
+            <p>Bersaing dalam turnamen futuristik dan menangkan hadiah total ratusan juta rupiah setiap minggu.</p>
+            <a href="#" class="promo-btn">Ikut Turnamen</a>
+          </div>
+
+          <div class="promo-card">
+            <div class="promo-icon">⚡</div>
+            <h3>Spin Gratis Harian</h3>
+            <p>Login setiap hari dan klaim spin gratis di slot favoritmu — tanpa deposit!</p>
+            <a href="#" class="promo-btn">Klaim Spin</a>
+          </div>
+
+          <div class="promo-card">
+            <div class="promo-icon">🎁</div>
+            <h3>Referral Rewards</h3>
+            <p>Undang teman & dapatkan 20% dari total kemenangan mereka — tanpa batas waktu!</p>
+            <a href="#" class="promo-btn">Dapatkan Bonus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+     TESTIMONI PEMAIN — CYBER NEON LIVE
+    ========================== -->
+    <section class="testimoni-section" id="testimoni">
+      <div class="container">
+        <h2 class="section-title">💬 Suara Pemain RRTOTO</h2>
+        <p class="section-subtitle">Bukti nyata dari <span>member aktif</span> kami — pengalaman bermain futuristik & bonus nyata tiap hari!</p>
+
+        <div class="testimoni-grid" id="testimoniGrid">
+          <!-- Testimoni cards akan dimasukkan otomatis lewat JS -->
+        </div>
+      </div>
+    </section>
+
+   <!-- ==========================
+     Berita Terbaru RRTOTO
+    ========================== -->
+    <section class="news-section container" id="news">
+  <h2 class="section-title">📰 Berita Terbaru RRTOTO</h2>
+  <p class="section-subtitle">Update seputar slot, promo, turnamen, dan tips menang terbesar dalam tampilan neon futuristik.</p>
+
+  <div class="news-list">
+    <article class="news-item" data-title="Slot Cyber Neon dengan Bonus Digital" data-img="/img/news1.jpg" data-desc="Nikmati jackpot neon biru & gameplay modern di RRTOTO Cyber v5.10. Dapatkan bonus deposit 100% untuk member baru, mainkan fitur futuristik, animasi neon, dan turnamen mingguan.">
+      <div class="thumb">
+        <img src="/img/news (2).png" alt="Cyber Slot RRTOTO" />
+      </div>
+      <div class="info">
+        <h3 class="news-title">Slot Cyber Neon dengan Bonus Digital</h3>
+        <p class="news-excerpt">Nikmati jackpot neon biru & gameplay modern di RRTOTO Cyber v5.10. Dapatkan bonus deposit 100% untuk member baru.</p>
+        <p class="news-excerpt">Mainkan slot dengan fitur futuristik, animasi neon, dan peluang jackpot progresif. Jangan lewatkan turnamen mingguan dengan hadiah utama yang menggiurkan.</p>
+        <span class="news-date">14 Okt 2025</span>
+      </div>
+    </article>
+
+    <article class="news-item" data-title="Turnamen Slot Mingguan" data-img="/img/news2.jpg" data-desc="Turnamen slot mingguan dengan hadiah progresif & bonus eksklusif. Leaderboard real-time & strategi dari pemain profesional.">
+      <div class="thumb">
+        <img src="/img/news (3).png" alt="Turnamen Mingguan" />
+      </div>
+      <div class="info">
+        <h3 class="news-title">Turnamen Slot Mingguan</h3>
+        <p class="news-excerpt">Turnamen slot mingguan dengan hadiah progresif dan bonus eksklusif. Semua pemain dapat ikut tanpa batasan level.</p>
+        <p class="news-excerpt">Akses leaderboard real-time, pantau statistik kemenangan, dan pelajari strategi terbaik dari pemain profesional. Sensasi kompetisi neon futuristik!</p>
+        <span class="news-date">12 Okt 2025</span>
+      </div>
+    </article>
+
+    <article class="news-item" data-title="Tips Menang Maksimal" data-img="/img/news3.jpg" data-desc="Strategi terbaru meningkatkan peluang menang slot. Kombinasi taruhan cerdas, manajemen modal, dan bonus game.">
+      <div class="thumb">
+        <img src="/img/news (1).png" alt="Tips Menang Slot" />
+      </div>
+      <div class="info">
+        <h3 class="news-title">Tips Menang Maksimal</h3>
+        <p class="news-excerpt">Strategi terbaru untuk meningkatkan peluang menang di slot favoritmu. Fokus pada kombinasi taruhan cerdas dan manajemen modal disiplin.</p>
+        <p class="news-excerpt">Pahami fitur bonus setiap game, baca pola slot modern, dan manfaatkan free spin. Jangan lupa jackpot progresif!</p>
+        <span class="news-date">10 Okt 2025</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+      <!-- POPUP DETAIL -->
+      <div id="newsPopup" class="popup">
+        <span class="close">&times;</span>
+        <img src="" id="popupImg" alt="Gambar Berita" />
+        <h3 id="popupTitle"></h3>
+        <p id="popupDesc"></p>
+      </div>
+    </section>
+
+    <!-- penyedia games -->
+    <div class="provider">
+     <div class="container">
+      <div class="footer-title">Penyedia Games</div>
+       <div class="col-border">
+        <div class="row provider-logos">
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/pragmatic.png" alt="Pragmatic Play" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/pgsoft.png" alt="PG Soft" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/habanero.png" alt="Habanero" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/cq9.png" alt="CQ9" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/spadegaming.png" alt="Spadegaming" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/ttg.png" alt="TTG" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/joker.png" alt="Joker" />
+         <img src="https://Roket168.org/wp-content/themes/maxwin88/images/provider/microgaming.png" alt="Microgaming" />
+        </div>
+       </div>
+     </div>
+    </div>
+
+    <!-- Partner & Provider --> 
+    <section class="brand-logos">
+  <h2 class="brand-title">Partner & Provider</h2>
+  <ul class="logo-list">
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasg-m3elfigsva7j31" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rask-m3elfkyp7rvyc9" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasi-m3elfnywtdgv0b" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasa-m3elfqc3cpsg90" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasc-m3elfssvqtqn58" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rask-m3elfv3kdsb4ae" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7ras8-m3elfxpckju7db" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasc-m3elg0155yq700" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rask-m3elg2s74z1r24" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasi-m3elg6a60mmod7" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasi-m3elg985pkb340" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasg-m3elgbu7vvkge8" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasi-m3elgeem4oo3e8" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasf-m3elght959awa2" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasb-m3elgtxze51rb0" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasi-m3elgwdxtfqme2" alt="logo"></a></li>
+    <li><a href="#" target="_blank"><img src="https://down-id.img.susercontent.com/file/id-11134258-7rasd-m3elh2ewzwnj27" alt="logo"></a></li>
+  </ul>
+</section>
+
+
+<!-- 🌟 Artikel Situs Slot RRTOTO 🌟 -->
+<section class="rrtoto-article">
+  <div class="article-container">
+    <h1 class="title">🎯 RRTOTO — Situs Slot Online Terpercaya & Terpopuler di Indonesia</h1>
+    
+    <p class="intro">
+      <span class="highlight">RRTOTO</span> hadir sebagai <strong>platform slot online terpercaya</strong> dengan ribuan pemain aktif setiap harinya.
+      Dengan teknologi modern, desain premium, dan sistem keamanan terbaik, RRTOTO menjadi tempat utama bagi para
+      pencinta <span class="accent">jackpot besar</span> dan pengalaman bermain yang tak terlupakan.
+    </p>
+
+    <h2 class="subtitle">🔥 Kelebihan Bermain di RRTOTO</h2>
+    <ul class="feature-list">
+      <li>💎 <strong>Ribuan Game Slot</strong> — Tersedia berbagai provider populer seperti Pragmatic Play, PG Soft, dan Habanero.</li>
+      <li>⚡ <strong>Transaksi Cepat & Aman</strong> — Proses deposit & withdraw hanya dalam hitungan detik!</li>
+      <li>🎁 <strong>Bonus Menarik</strong> — Nikmati bonus harian, cashback, dan event berhadiah besar setiap minggu.</li>
+      <li>📱 <strong>Responsif di Semua Perangkat</strong> — Main nyaman di HP, tablet, maupun PC tanpa lag.</li>
+    </ul>
+
+    <h2 class="subtitle">💰 Kesempatan Menang Besar Setiap Hari!</h2>
+    <p>
+      RRTOTO memberikan peluang kemenangan <span class="gold">hingga jutaan rupiah</span> setiap harinya.
+      Banyak member yang berhasil mendapatkan <em>super win</em> hanya dengan modal kecil.
+      Fitur <span class="accent">live kemenangan otomatis</span> kami juga menampilkan pemenang terbaru secara real-time — menambah semangat saat bermain!
+    </p>
+
+    <div class="cta-box">
+      <p>🎉 Ayo gabung sekarang dan buktikan sendiri sensasi menang di <strong>RRTOTO</strong>!</p>
+      <a href="https://bioreference-appointments.com/?content=register" target="_blank" class="btn-join">DAFTAR SEKARANG</a>
+    </div>
+  </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <p>&copy; 2025 <strong>RRTOTO Cyber v5.10</strong>. All rights reserved.</p>
+        <p>Kontak: support@rrtoto.com | Telp: 021-xxxx-xxxx</p>
+        <img src="/img/logoweb (1).png" alt="Dragon GIF" style="width: 100px; margin-top: 10px" />
+      </div>
+    </footer>
+
+    <!-- Floating RTP Logo -->
+    <a href="/assets/index.html" target="_blank" class="floating-rtp">
+      <img src="/img/rtp-icon2.gif" alt="RTP Logo">
+    </a>
+
+    <!-- ====================== LIVE CHAT FLOATING ====================== -->
+  <!-- Chat Bubble -->
+  <div class="chat-bubble" id="chatBubble">
+    <img src="/img/lipat4d-livechat.gif" alt="Chat" class="chat-bubble-logo" />
+  </div>
+
+  <!-- Chat Panel -->
+  <div class="live-chat-widget" id="liveChatWidget">
+    <div class="chat-header">
+      <img src="/img/logoweb (1).png" alt="Logo Chat" class="chat-logo" id="promoLogo" />
+      💬 Live Chat Pemain
+      <span class="toggle-chat" id="toggleChat">−</span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <ul class="live-chat-list" id="liveChatList"></ul>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="chatMessage" placeholder="Ketik pesan..." />
+      <button id="sendChat">Kirim</button>
+    </div>
+  </div>
+
+  <!-- Audio Neon -->
+  <audio id="neon-sound" src="/img/mouse-click-290204.mp3"></audio>
+
+    <script src="akses/script.js"></script>
+    <script>
+    // Set tahun otomatis
+    document.addEventListener('DOMContentLoaded', () => {
+    const y = new Date().getFullYear();
+    const el = document.getElementById('year');
+    if (el) el.textContent = y;
+    });
+    </script>
+  </body>
+</html>
